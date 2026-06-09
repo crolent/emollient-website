@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book an Appointment · Emollient Esthetics Inc</title>
+  <meta name="description" content="Schedule your appointment with Emollient Esthetics in Coral Springs, FL. Browse availability and book facials, peels, body sculpting, IV therapy and more online." />
+  <link rel="icon" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Emollient Esthetics home">
+        <img src="assets/img/logo.png" alt="Emollient Esthetics logo" />
+        <span class="brand-text"><span class="name">Emollient Esthetics</span><span class="tag">You Reflect What We Do</span></span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="nav-cta"><a class="btn btn-gold" href="booking.html">Book Now</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('assets/img/owner-serum.jpeg')"></div>
+    <div class="container">
+      <div class="breadcrumb reveal"><a href="index.html">Home</a> / Book</div>
+      <h1 class="reveal d1">Book Your Glow</h1>
+      <p class="reveal d2">Select your service and preferred time below. A 50% deposit secures your appointment and applies toward your treatment.</p>
+    </div>
+  </section>
+
+  <!-- CUSTOM BOOKING SYSTEM -->
+  <section class="section bg-cream-deep" id="booking-app">
+    <div class="container">
+      <div class="section-head text-center" style="margin-bottom:44px">
+        <span class="kicker center reveal">Online Reservations</span>
+        <h2 class="reveal d1">Reserve your appointment</h2>
+        <p class="lead reveal d2" style="margin:0 auto">Choose your treatment, pick a time that suits you, and secure your spot in just a few steps.</p>
+      </div>
+
+      <div class="booking-shell reveal scale">
+        <!-- LEFT: STEP FLOW -->
+        <div class="bk-main">
+          <!-- Progress stepper -->
+          <ol class="bk-steps" id="bkSteps">
+            <li class="active" data-step="1"><span class="dot">1</span><span class="lbl">Service</span></li>
+            <li data-step="2"><span class="dot">2</span><span class="lbl">Date &amp; Time</span></li>
+            <li data-step="3"><span class="dot">3</span><span class="lbl">Details</span></li>
+            <li data-step="4"><span class="dot">4</span><span class="lbl">Confirm</span></li>
+          </ol>
+
+          <!-- STEP 1: SERVICE -->
+          <div class="bk-panel active" data-panel="1">
+            <h3 class="bk-h">Select your treatment</h3>
+            <div class="bk-cats" id="bkCats"></div>
+            <div class="bk-services" id="bkServices"></div>
+          </div>
+
+          <!-- STEP 2: DATE & TIME -->
+          <div class="bk-panel" data-panel="2">
+            <h3 class="bk-h">Choose a date &amp; time</h3>
+            <div class="bk-datetime">
+              <div class="bk-cal">
+                <div class="cal-head">
+                  <button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">&lsaquo;</button>
+                  <span class="cal-title" id="calTitle">Month</span>
+                  <button type="button" class="cal-nav" id="calNext" aria-label="Next month">&rsaquo;</button>
+                </div>
+                <div class="cal-dow"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+                <div class="cal-grid" id="calGrid"></div>
+              </div>
+              <div class="bk-times">
+                <p class="bk-times-label" id="timesLabel">Select a date to view available times</p>
+                <div class="time-grid" id="timeGrid"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: DETAILS -->
+          <div class="bk-panel" data-panel="3">
+            <h3 class="bk-h">Your details</h3>
+            <form id="bkForm" class="bk-form" novalidate>
+              <div class="bk-grid2">
+                <div class="field"><label for="bkFirst">First name *</label><input id="bkFirst" name="first" type="text" required placeholder="First name" /></div>
+                <div class="field"><label for="bkLast">Last name *</label><input id="bkLast" name="last" type="text" required placeholder="Last name" /></div>
+              </div>
+              <div class="bk-grid2">
+                <div class="field"><label for="bkEmail">Email *</label><input id="bkEmail" name="email" type="email" required placeholder="you@email.com" /></div>
+                <div class="field"><label for="bkPhone">Phone *</label><input id="bkPhone" name="phone" type="tel" required placeholder="(555) 555-5555" /></div>
+              </div>
+              <div class="field"><label for="bkClient">Are you a new or returning client?</label>
+                <select id="bkClient" name="clientType"><option>New client</option><option>Returning client</option></select>
+              </div>
+              <div class="field"><label for="bkNotes">Notes for your esthetician (optional)</label><textarea id="bkNotes" name="notes" rows="3" placeholder="Skin concerns, goals, allergies…"></textarea></div>
+              <label class="bk-check"><input type="checkbox" id="bkAgree" /> <span>I agree to the <a href="#policies-anchor">deposit &amp; cancellation policies</a>. A 50% non-refundable deposit secures my appointment.</span></label>
+            </form>
+          </div>
+
+          <!-- STEP 4: CONFIRM -->
+          <div class="bk-panel" data-panel="4">
+            <h3 class="bk-h">Review &amp; confirm</h3>
+            <div class="bk-review" id="bkReview"></div>
+          </div>
+
+          <!-- SUCCESS -->
+          <div class="bk-panel" data-panel="done">
+            <div class="bk-success">
+              <div class="bk-check-mark"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none"/><path fill="none" d="M14 27l8 8 16-16"/></svg></div>
+              <h3 class="bk-h" style="margin-top:6px">Appointment requested!</h3>
+              <p id="bkSuccessText" class="muted"></p>
+              <p class="muted" style="font-size:.88rem">A member of our team will confirm your booking and deposit details shortly. A confirmation has been noted for the email you provided.</p>
+              <div style="margin-top:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+                <a class="btn btn-outline" href="index.html">Back to Home</a>
+                <button type="button" class="btn btn-primary" id="bkRestart">Book Another</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- NAV BUTTONS -->
+          <div class="bk-nav" id="bkNav">
+            <button type="button" class="btn btn-outline" id="bkBack" style="visibility:hidden">&larr; Back</button>
+            <button type="button" class="btn btn-gold" id="bkNext" disabled>Continue <span class="arrow">&rarr;</span></button>
+          </div>
+        </div>
+
+        <!-- RIGHT: ORDER SUMMARY -->
+        <aside class="bk-summary" id="bkSummary">
+          <div class="bk-sum-head">
+            <img src="assets/img/logo.png" alt="" />
+            <span>Your Reservation</span>
+          </div>
+          <ul class="bk-sum-list">
+            <li><span class="k">Service</span><span class="v" id="sumService">—</span></li>
+            <li><span class="k">Duration</span><span class="v" id="sumDuration">—</span></li>
+            <li><span class="k">Date</span><span class="v" id="sumDate">—</span></li>
+            <li><span class="k">Time</span><span class="v" id="sumTime">—</span></li>
+          </ul>
+          <div class="bk-sum-total">
+            <div class="row"><span>Service total</span><span id="sumPrice">—</span></div>
+            <div class="row deposit"><span>Deposit due today (50%)</span><span id="sumDeposit">—</span></div>
+          </div>
+          <p class="bk-sum-note">Remaining balance is paid at your appointment. Flexible financing available via Cherry.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINANCING -->
+  <section class="section bg-sage">
+    <div class="container split">
+      <div class="split-content">
+        <span class="kicker reveal">Flexible Financing</span>
+        <h2 class="reveal d1">Glow now, pay over time with Cherry</h2>
+        <p class="lead reveal d2">Flexible financing is available through Cherry. Approval and payment terms are determined by Cherry — apply in minutes with no impact to start.</p>
+        <div class="reveal d3" style="margin-top:8px"><a class="btn btn-gold" href="https://pay.withcherry.com/emollient-esthetics-inc" target="_blank" rel="noopener">Apply with Cherry <span class="arrow">&rarr;</span></a></div>
+        <p class="reveal d4" style="font-size:.78rem;opacity:.7;margin-top:18px">Payment options through Cherry Technologies, Inc. are issued by Cross River Bank, Member FDIC.</p>
+      </div>
+      <div class="split-media reveal scale">
+        <div class="media-frame"><img src="assets/img/owner-mask.jpeg" alt="Relaxing facial treatment" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POLICIES -->
+  <section class="section bg-cream" id="policies-anchor">
+    <div class="container">
+      <div class="section-head text-center">
+        <span class="kicker center reveal">Before You Book</span>
+        <h2 class="reveal d1">Our booking policies</h2>
+        <p class="lead reveal d2" style="margin:0 auto">We kindly ask that you review and agree to the following before scheduling. These policies protect your time and ours.</p>
+      </div>
+      <div class="policy-grid">
+        <div class="policy reveal">
+          <h4>Deposits</h4>
+          <ul>
+            <li>50% non-refundable deposit required to book.</li>
+            <li>Deposit is applied toward your service.</li>
+            <li>Also serves as your consultation fee.</li>
+            <li>Non-refundable if you choose not to proceed.</li>
+          </ul>
+        </div>
+        <div class="policy reveal d1">
+          <h4>Rescheduling</h4>
+          <ul>
+            <li>One reschedule allowed with 24+ hours' notice.</li>
+            <li>Deposits are transferable once if rescheduled on time.</li>
+            <li>Less than 24 hours' notice = deposit forfeited.</li>
+          </ul>
+        </div>
+        <div class="policy reveal d2">
+          <h4>Cancellations &amp; No-Shows</h4>
+          <ul>
+            <li>Same-day cancellations are not accepted.</li>
+            <li>Same-day cancellation or no-show = 100% of service charged.</li>
+            <li>Under 48 hours: deposit forfeited + $25 fee.</li>
+            <li>A new deposit is required to rebook after a missed visit.</li>
+          </ul>
+        </div>
+        <div class="policy reveal d3">
+          <h4>Tardiness</h4>
+          <ul>
+            <li>Please arrive on time.</li>
+            <li>15+ minutes late = $25 late fee.</li>
+            <li>Excessive lateness may require rescheduling &amp; deposit forfeiture.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/img/logo.png" alt="Emollient Esthetics" />
+          <p>Results-driven luxury aesthetics in Coral Springs, Florida. You reflect what we do.</p>
+          <div class="social">
+            <a href="https://www.instagram.com/emollient__esthetics21/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.google.com/maps/place/Emollient+Esthetics+Inc" target="_blank" rel="noopener" aria-label="Google Maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="products.html">Shop Skincare</a></li><li><a href="booking.html">Book Now</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Popular</h4><ul><li><a href="services.html#facials">Signature Facials</a></li><li><a href="services.html#advanced">Chemical Peels</a></li><li><a href="services.html#body">Body Sculpting</a></li><li><a href="services.html#wellness">IV Therapy</a></li><li><a href="services.html#headspa">Head Spa</a></li></ul></div>
+        <div class="footer-col"><h4>Visit Us</h4><ul><li>1801 North University Drive, Suite 206</li><li>Coral Springs, FL 33071</li><li><a href="https://www.instagram.com/emollient__esthetics21/" target="_blank" rel="noopener">@emollient__esthetics21</a></li><li><a href="booking.html">Online Booking →</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>&copy; <span data-year>2025</span> Emollient Esthetics Inc. All rights reserved.</span><span>You Reflect What We Do.</span></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/booking.js"></script>
+</body>
+</html>
